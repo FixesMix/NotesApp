@@ -1,8 +1,13 @@
-﻿namespace NotesApp.Provider.Interfaces
+﻿using NotesApp.DTO.Notes;
+
+namespace NotesApp.Provider.Interfaces
 {
     public interface INoteTaker
     {
-        void CreateNote(string title, string text); //save each note entry in a list for easy location/recall
-        void DeleteNote(int key); 
+        public Task<IEnumerable<NoteDTO>> getEntries();
+        public Task <Note> makeEntry(CreateNoteDTO dto); 
+        public Task<Note> editEntry(int key, EditNoteDTO dto);
+        public Task<Note> deleteEntry(int key);
+
     }
 }

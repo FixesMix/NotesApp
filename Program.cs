@@ -1,4 +1,9 @@
 
+using Microsoft.EntityFrameworkCore;
+using NotesApp.Data;
+using NotesApp.Provider.Interfaces;
+using NotesApp.Provider.Services;
+
 namespace NotesApp
 {
     public class Program
@@ -11,7 +16,19 @@ namespace NotesApp
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+            builder.Services.AddSwaggerGen();
             builder.Services.AddOpenApi();
+            builder.Services.AddScoped<INoteTaker, NoteTakerService>();
+            builder.Services.AddScoped<IJournalService, JournalService>();
+
+
+            var connectionString =
+            builder.Configuration.GetConnectionString("DbConnection")
+         ?? throw new InvalidOperationException("Connection string"
+         + "'DbConnection' not found.");
+
+            builder.Services.AddDbContext<ApplicationDBContext>(options =>
+                options.UseNpgsql(connectionString));
 
             var app = builder.Build();
 
@@ -19,6 +36,8 @@ namespace NotesApp
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();
