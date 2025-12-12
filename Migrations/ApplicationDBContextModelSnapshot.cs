@@ -22,6 +22,78 @@ namespace NotesApp.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("NotesApp.Model.Journal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("createdAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("formattedContent")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("hasEmbeds")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("hasStickers")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("journalTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("mood")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("updatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Journals");
+                });
+
+            modelBuilder.Entity("NotesApp.Model.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Auth0Sub")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("DisplayName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Role")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("createdAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("updatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("NotesApp.Note", b =>
                 {
                     b.Property<int>("Id")
@@ -33,11 +105,11 @@ namespace NotesApp.Migrations
                     b.Property<DateTime>("createdAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<bool>("isPinned")
+                    b.Property<bool>("hasStickers")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("newId")
-                        .HasColumnType("integer");
+                    b.Property<bool>("isPinned")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("noteText")
                         .IsRequired()
@@ -53,33 +125,6 @@ namespace NotesApp.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Notes");
-                });
-
-            modelBuilder.Entity("NotesApp.User", b =>
-                {
-                    b.Property<string>("BadgeNumber")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("createdAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("isAdmin")
-                        .HasColumnType("boolean");
-
-                    b.Property<DateTime>("updatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("BadgeNumber");
-
-                    b.ToTable("Users");
                 });
 #pragma warning restore 612, 618
         }

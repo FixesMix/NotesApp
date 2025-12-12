@@ -3,17 +3,19 @@ using NotesApp.Provider;
 using Microsoft.AspNetCore.Mvc;
 using NotesApp.Provider.Interfaces;
 using NotesApp.DTO.Notes;
+using Microsoft.AspNetCore.Authorization;
 
 namespace NotesApp.Controllers
-{  
+{
+    [Authorize]
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
     public class NoteController : ControllerBase
     {
         private readonly ILogger<NoteController> _logger;
-        private readonly INoteTaker _noteTaker;
+        private readonly INoteTakerService _noteTaker;
 
-        public NoteController(ILogger<NoteController> logger, INoteTaker noteTaker)
+        public NoteController(ILogger<NoteController> logger, INoteTakerService noteTaker)
         {
             _logger = logger;
             _noteTaker = noteTaker;
@@ -33,8 +35,8 @@ namespace NotesApp.Controllers
             return Ok(result);
         }
 
-        [HttpPut]
-        public async Task<IActionResult> editEntry([FromBody]int key, EditNoteDTO dto)
+        [HttpPut("{key}")]
+        public async Task<IActionResult> editEntry(int key, [FromBody] EditNoteDTO dto)
         {
            var result = await _noteTaker.editEntry(key, dto);
            return Ok(result);

@@ -8,7 +8,7 @@ using NotesApp.DTO.Notes;
 
 namespace NotesApp.Provider.Services
 {
-    public class NoteTakerService : INoteTaker 
+    public class NoteTakerService : INoteTakerService 
     {
         private readonly ILogger _logger;
         private readonly ApplicationDBContext _entries; 
@@ -29,6 +29,7 @@ namespace NotesApp.Provider.Services
                 noteText = n.noteText,
                 createdAt = n.createdAt,
                 updatedAt = n.updatedAt,
+                hasStickers = n.hasStickers,
                 isPinned = n.isPinned
             })
             .ToListAsync();
@@ -40,7 +41,11 @@ namespace NotesApp.Provider.Services
             {
                 noteTitle = dto.noteTitle,
                 noteText = dto.noteText,
-                isPinned = dto.isPinned
+                isPinned = dto.isPinned,
+                hasStickers= dto.hasStickers,
+
+                createdAt = DateTime.UtcNow,
+                updatedAt = DateTime.UtcNow
             };
 
             _entries.Notes.Add(entry); //add and remove are not asynchronous methods
@@ -63,7 +68,9 @@ namespace NotesApp.Provider.Services
            var toEdit = await _entries.Notes.FindAsync(key);
 
             toEdit.noteTitle = dto.noteTitle;
-            toEdit.noteTitle = dto.noteText;
+            toEdit.noteText = dto.noteText;
+            toEdit.hasStickers = dto.hasStickers;
+            toEdit.updatedAt = DateTime.UtcNow;
 
             await _entries.SaveChangesAsync();
             return toEdit;

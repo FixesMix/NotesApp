@@ -23,6 +23,8 @@ namespace NotesApp.Provider.Services
                     mood = n.mood,
                     formattedContent = n.formattedContent,
                     updatedAt = n.updatedAt,
+                    hasEmbeds = n.hasEmbeds,
+                    hasStickers = n.hasStickers,
                 })
                 .ToListAsync();
         }
@@ -35,7 +37,13 @@ namespace NotesApp.Provider.Services
                 formattedContent = dto.formattedContent,
                 mood = dto.mood,
                 hasEmbeds = dto.hasEmbeds,
+                hasStickers = dto.hasStickers,
+
+                createdAt = DateTime.UtcNow,
+                updatedAt = DateTime.UtcNow
             };
+
+
 
             _journalEntries.Journals.Add(entry); //add and remove are not asynchronous methods
             await _journalEntries.SaveChangesAsync();
@@ -50,6 +58,10 @@ namespace NotesApp.Provider.Services
             toEdit.mood = dto.mood;
             toEdit.formattedContent = dto.formattedContent;
             toEdit.hasEmbeds = dto.hasEmbeds;
+            toEdit.hasStickers = dto.hasStickers;
+
+            toEdit.updatedAt = DateTime.UtcNow;
+
 
             await _journalEntries.SaveChangesAsync();
             return toEdit;

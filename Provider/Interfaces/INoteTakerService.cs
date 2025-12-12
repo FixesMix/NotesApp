@@ -2,7 +2,7 @@
 
 namespace NotesApp.Provider.Interfaces
 {
-    public interface INoteTaker
+    public interface INoteTakerService
     {
         public Task<IEnumerable<NoteDTO>> getEntries();
         public Task <Note> makeEntry(CreateNoteDTO dto); 

@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace NotesApp.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20250525184954_AddedUserTable")]
-    partial class AddedUserTable
+    [Migration("20250527050937_AddedJournalTable")]
+    partial class AddedJournalTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,10 +25,47 @@ namespace NotesApp.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("NotesApp.Model.Journal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("createdAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("formattedContent")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("hasEmbeds")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("journalTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("mood")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("updatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Journals");
+                });
+
             modelBuilder.Entity("NotesApp.Note", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text");
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("createdAt")
                         .HasColumnType("timestamp with time zone");

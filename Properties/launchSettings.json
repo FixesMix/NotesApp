@@ -16,6 +16,15 @@
       "dotnetRunMessages": true,
       "applicationUrl": "https://localhost:7220;http://localhost:5065"
     },
+    "NotesApp": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "https://localhost:5001;http://localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,

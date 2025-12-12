@@ -7,6 +7,8 @@
         public string noteTitle { get; set; }
         public string noteText { get; set; }
         public DateTime updatedAt { get; set; }
-       
+        public bool hasStickers { get; set; }
+
+
     }
 }
