@@ -24,7 +24,10 @@ Thumbs.db
 
 *.log
 
+
+# App settings / secrets
 appsettings.json
+appsettings.*.json
 appsettings.Production.json
 appsettings.Development.json
 appsettings.Local.json
